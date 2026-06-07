@@ -1,7 +1,7 @@
 """
 MIT License
 
-Copyright (c) 2025 Amir Ali
+Copyright (c) 2025-2026 Amir Ali
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -93,7 +93,10 @@ def handle_proxies_output(result_text):
 
     proxies = ""
     if cli_args.args.v2ray:
-        proxies += extractors.extract_v2ray_proxies(result_text) + "\n\n"
+        proxies += extractors.extract_multiple_scheme_proxies(result_text) + "\n\n"
+
+    if cli_args.args.slipnet:
+        proxies += extractors.extract_multiple_scheme_proxies(result_text, False) + "\n\n"
 
     if cli_args.args.mtproto:
         proxies += extractors.extract_mtproto_proxies(result_text)

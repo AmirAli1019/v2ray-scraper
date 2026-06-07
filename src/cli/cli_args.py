@@ -10,6 +10,8 @@ parser = argparse.ArgumentParser(
 
 parser.add_argument("-v", "--v2ray", action="store_true", help="Extract v2ray proxies")
 
+parser.add_argument("-l", "--slipnet", action="store_true", help="Extract slipnet proxies")
+
 parser.add_argument(
     "-m", "--mtproto", action="store_true", help="Extract mtproto proxies"
 )
