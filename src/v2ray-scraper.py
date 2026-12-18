@@ -192,19 +192,31 @@ async def main():
         proxy_links = mtproto_proxies.splitlines()
         if not proxy_links:
             print("No MTProto proxies found to test.")
-        for index, proxy_link in enumerate(proxy_links, start=1):
-            try:
-                is_working = await mtproto_testing.test_mtproto_proxy(
-                    proxy_link, api["api_id"], api["api_hash"]
-                )
-            except Exception as error:
+
+        if proxy_links:
+            concurrency = min(cli_args.args.mtproto_test_workers, len(proxy_links))
+            print(
+                f"Testing {len(proxy_links)} MTProto proxies "
+                f"({concurrency} concurrent)..."
+            )
+            results = await mtproto_testing.test_mtproto_proxies(
+                proxy_links,
+                api["api_id"],
+                api["api_hash"],
+                workers=concurrency,
+            )
+            counts = {}
+            for index, (status, latency_ms) in enumerate(results, start=1):
+                counts[status] = counts.get(status, 0) + 1
+                latency = f"{latency_ms:.0f} ms" if latency_ms is not None else ""
                 print(
-                    f"MTProto proxy {index}: test failed "
-                    f"({type(error).__name__})"
+                    f"  {index:>3}/{len(proxy_links)}  "
+                    f"{status:<28} {latency}"
                 )
-            else:
-                status = "working" if is_working else "not working"
-                print(f"MTProto proxy {index}: {status}")
+            summary = ", ".join(
+                f"{count} {status}" for status, count in sorted(counts.items())
+            )
+            print(f"Test summary: {summary}.")
 
     handle_proxies_output(result_text, mtproto_links, mtproto_proxies)
 

@@ -82,6 +82,7 @@ However, you may replace them with your own api_id and api_hash if needed.
 |`-l,--slipnet`|Extract SlipNet proxies|
 |`-m,--mtproto`|Extract mtproto proxies|
 |`--test-mtproto`|Test extracted MTProto proxies by connecting to Telegram (implies `--mtproto`)|
+|`--mtproto-test-workers <count>`|Maximum number of concurrent MTProto tests (default: 10)|
 |`-s,--session`|The name of the session file (default: session_name.session)|
 |`-n,--no-save-messages`|Do not save the full messages of proxy channels to a file|
 |`-f,--messages-file`|The name of the file to save channels messages (default: channels_messages.txt)|
@@ -135,7 +136,17 @@ Then you can run it on your mobile in the same way you run it on your computer.
 python src/v2ray-scraper.py -v -c -p
 ```
 
-Test extracted MTProto proxies and print each proxy's connection status:
+### Test extracted MTProto proxies
+
+`--test-mtproto` also enables MTProto extraction and checks the Telegram API
+through each extracted proxy, reporting the round-trip latency of a Telegram
+request. Tests run concurrently (10 at a time by default); use
+`--mtproto-test-workers <count>` to adjust the limit. Each test has a 10-second
+timeout. Results are printed in extraction order without displaying proxy
+links, with successful checks showing request latency and failures labeled as
+timeouts, invalid links, or a sanitized error type. Testing does not filter the
+extracted list: failed proxies remain in output files and clipboard results.
+Use `-p` to print the extracted links or `-e <file_name>` to save them.
 
 ```bash
 python src/v2ray-scraper.py --test-mtproto -p

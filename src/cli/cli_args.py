@@ -23,6 +23,14 @@ parser.add_argument(
 )
 
 parser.add_argument(
+    "--mtproto-test-workers",
+    type=int,
+    default=10,
+    metavar="<count>",
+    help="Maximum number of MTProto proxy tests to run concurrently (default: 10)",
+)
+
+parser.add_argument(
     "-s",
     "--session",
     help="The name of the session file (default: session_name.session)",
@@ -96,6 +104,9 @@ parser.add_argument(
 )
 
 args = parser.parse_args()
+
+if args.mtproto_test_workers < 1:
+    parser.error("--mtproto-test-workers must be greater than zero.")
 
 # --- termux support ---
 
