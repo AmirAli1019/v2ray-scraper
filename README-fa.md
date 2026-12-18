@@ -78,6 +78,7 @@ python src/v2ray-scraper.py [options]
 |`-v,--v2ray`|استخراج پروکسی‌های v2ray|
 |`-l,--slipnet`|استخراج پروکسی‌های SlipNet|
 |`-m,--mtproto`|استخراج پروکسی‌های mtproto|
+|`--test-mtproto`|آزمایش پروکسی‌های MTProto استخراج‌شده با اتصال به تلگرام (این گزینه استخراج MTProto را نیز فعال می‌کند)|
 |`-s,--session`|نام فایل سشن (پیش‌فرض: `session_name.session`)|
 |`-n,--no-save-messages`|پیام‌های کامل کانال‌های پروکسی را در یک فایل ذخیره نکنید|
 |`-f,--messages-file`|نام فایلی برای ذخیره پیام‌های کانال‌ها (پیش‌فرض: `channels_messages.txt`)|

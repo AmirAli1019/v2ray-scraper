@@ -48,6 +48,7 @@ import extractors
 import json
 import os
 import random
+import mtproto_testing
 
 proxy_argument_parsing = None
 
@@ -84,7 +85,7 @@ channels = dict(channels)
 # ----------------------------
 
 
-def handle_proxies_output(result_text, mtproto_links=None):
+def handle_proxies_output(result_text, mtproto_links=None, mtproto_proxies=None):
     if not cli_args.args.no_save_messages:
         with open(cli_args.args.messages_file, "w", encoding="utf-8") as f:
             f.write(result_text)
@@ -98,8 +99,12 @@ def handle_proxies_output(result_text, mtproto_links=None):
     if cli_args.args.slipnet:
         proxies += extractors.extract_multiple_scheme_proxies(result_text, False) + "\n\n"
 
-    if cli_args.args.mtproto:
-        proxies += extractors.extract_mtproto_proxies(result_text, mtproto_links)
+    if cli_args.args.mtproto or cli_args.args.test_mtproto:
+        if mtproto_proxies is None:
+            mtproto_proxies = extractors.extract_mtproto_proxies(
+                result_text, mtproto_links
+            )
+        proxies += mtproto_proxies
 
     if cli_args.args.auto_copy:
         copy_function(proxies)
@@ -182,7 +187,26 @@ async def main():
         finally:
             channel_number += 1
 
-    handle_proxies_output(result_text, mtproto_links)
+    mtproto_proxies = extractors.extract_mtproto_proxies(result_text, mtproto_links)
+    if cli_args.args.test_mtproto:
+        proxy_links = mtproto_proxies.splitlines()
+        if not proxy_links:
+            print("No MTProto proxies found to test.")
+        for index, proxy_link in enumerate(proxy_links, start=1):
+            try:
+                is_working = await mtproto_testing.test_mtproto_proxy(
+                    proxy_link, api["api_id"], api["api_hash"]
+                )
+            except Exception as error:
+                print(
+                    f"MTProto proxy {index}: test failed "
+                    f"({type(error).__name__})"
+                )
+            else:
+                status = "working" if is_working else "not working"
+                print(f"MTProto proxy {index}: {status}")
+
+    handle_proxies_output(result_text, mtproto_links, mtproto_proxies)
 
 
 try:

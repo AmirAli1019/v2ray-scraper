@@ -81,6 +81,7 @@ However, you may replace them with your own api_id and api_hash if needed.
 |`-v,--v2ray`|Extract v2ray proxies|
 |`-l,--slipnet`|Extract SlipNet proxies|
 |`-m,--mtproto`|Extract mtproto proxies|
+|`--test-mtproto`|Test extracted MTProto proxies by connecting to Telegram (implies `--mtproto`)|
 |`-s,--session`|The name of the session file (default: session_name.session)|
 |`-n,--no-save-messages`|Do not save the full messages of proxy channels to a file|
 |`-f,--messages-file`|The name of the file to save channels messages (default: channels_messages.txt)|
@@ -132,6 +133,12 @@ Then you can run it on your mobile in the same way you run it on your computer.
 ```bash
 # Extract V2Ray proxies, copy them to clipboard, and print to console
 python src/v2ray-scraper.py -v -c -p
+```
+
+Test extracted MTProto proxies and print each proxy's connection status:
+
+```bash
+python src/v2ray-scraper.py --test-mtproto -p
 ```
 
 ## ⚠️ Disclaimer
