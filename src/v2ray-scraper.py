@@ -84,7 +84,7 @@ channels = dict(channels)
 # ----------------------------
 
 
-def handle_proxies_output(result_text):
+def handle_proxies_output(result_text, mtproto_links=None):
     if not cli_args.args.no_save_messages:
         with open(cli_args.args.messages_file, "w", encoding="utf-8") as f:
             f.write(result_text)
@@ -99,7 +99,7 @@ def handle_proxies_output(result_text):
         proxies += extractors.extract_multiple_scheme_proxies(result_text, False) + "\n\n"
 
     if cli_args.args.mtproto:
-        proxies += extractors.extract_mtproto_proxies(result_text)
+        proxies += extractors.extract_mtproto_proxies(result_text, mtproto_links)
 
     if cli_args.args.auto_copy:
         copy_function(proxies)
@@ -124,6 +124,7 @@ def handle_proxies_output(result_text):
 async def main():
     channel_number = 1
     result_text = ""
+    mtproto_links = []
     for channel_identifier in channels:
         try:
             if not cli_args.args.disable_delay:
@@ -160,6 +161,11 @@ async def main():
                     result_text += msg.message + "\n"
                     message_count += 1
 
+                for entity in getattr(msg, "entities", None) or []:
+                    link = getattr(entity, "url", None)
+                    if link:
+                        mtproto_links.append(link)
+
             if message_count == 0:
                 result_text += "No text messages were found in this channel.\n"
 
@@ -176,7 +182,7 @@ async def main():
         finally:
             channel_number += 1
 
-    handle_proxies_output(result_text)
+    handle_proxies_output(result_text, mtproto_links)
 
 
 try:

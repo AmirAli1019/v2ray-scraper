@@ -79,6 +79,7 @@ However, you may replace them with your own api_id and api_hash if needed.
 |option|description|
 |------|------|
 |`-v,--v2ray`|Extract v2ray proxies|
+|`-l,--slipnet`|Extract SlipNet proxies|
 |`-m,--mtproto`|Extract mtproto proxies|
 |`-s,--session`|The name of the session file (default: session_name.session)|
 |`-n,--no-save-messages`|Do not save the full messages of proxy channels to a file|

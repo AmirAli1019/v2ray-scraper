@@ -76,6 +76,7 @@ python src/v2ray-scraper.py [options]
 |گزینه|توضیحات|
 |:---|:---|
 |`-v,--v2ray`|استخراج پروکسی‌های v2ray|
+|`-l,--slipnet`|استخراج پروکسی‌های SlipNet|
 |`-m,--mtproto`|استخراج پروکسی‌های mtproto|
 |`-s,--session`|نام فایل سشن (پیش‌فرض: `session_name.session`)|
 |`-n,--no-save-messages`|پیام‌های کامل کانال‌های پروکسی را در یک فایل ذخیره نکنید|
