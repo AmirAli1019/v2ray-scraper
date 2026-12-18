@@ -17,6 +17,12 @@ parser.add_argument(
 )
 
 parser.add_argument(
+    "--test-mtproto",
+    action="store_true",
+    help="Test extracted MTProto proxies by connecting to Telegram (implies --mtproto)",
+)
+
+parser.add_argument(
     "-s",
     "--session",
     help="The name of the session file (default: session_name.session)",
