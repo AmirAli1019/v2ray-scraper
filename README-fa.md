@@ -16,8 +16,6 @@
 git clone https://github.com/AmirAli1019/v2ray-scraper
 ```
 
-یا به عنوان گزینه‌ای بهتر، آخرین نسخه را از صفحه **[Releases](https://github.com/AmirAli1019/v2ray-scraper/releases)** دانلود کنید.
-
 وابستگی‌های مورد نیاز را نصب کنید:
 
 ```bash

@@ -35,7 +35,7 @@ If the original author identifies themselves and requests removal or attribution
 adjustment, I will fully cooperate to make the necessary changes.
 """
 
-__version__ = "1.6.0"
+__version__ = "1.7.0"
 
 from cli import cli_args
 
@@ -57,6 +57,7 @@ if cli_args.args.proxy:
     from cli import proxy_argument_parsing
 
 # --- checking for auto copy option enabled and the platform working on ---
+
 
 def set_copy_function():
     if os.name == "posix":
