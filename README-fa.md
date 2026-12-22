@@ -26,19 +26,21 @@ pip install telethon
 # اختیاری (برای پشتیبانی از کلیپ‌بورد)
 pip install pyperclip
 
-# اختیاری (برای پشتیبانی از پراکسی) این مورد برای پراکسی‌های HTTP، SOCKS5 و SOCKS4 لازم است. اما telethon می‌تواند خودش به پراکسی‌های MTProto متصل شود و برای پراکسی‌های MTProto نیازی به pysocks نیست.
-pip install pysocks
+# اختیاری (برای پشتیبانی از پراکسی‌های HTTP، SOCKS4 و SOCKS5؛ برای پراکسی‌های MTProto لازم نیست)
+pip install PySocks
 ```
 
-من در حین ساخت این برنامه از این نسخه ها استفاده می کردم:
+نسخه‌های ثبت‌شده در `requirements.txt`، آخرین نسخه‌های منتشرشدهٔ فعلی در PyPI هستند:
 
 ```
-telethon 1.41.2 & 1.42.0 (این نسخه ها از telethon روی python 3.14 کار نمی کنند)
-pysocks 1.7.1
+Telethon 1.46.0
+PySocks 1.7.1
 pyperclip 1.11.0
 ```
 
-برای نصب تمام این وابستگی ها با نسخه های مشخص شده دستور زیر را اجرا کنید:
+نام این پروژه در PyPI همچنان **PySocks** است. نام بسته‌ها برای `pip` به بزرگی و کوچکی حروف حساس نیست؛ بنابراین `pysocks` نیز همین بسته را نصب می‌کند.
+
+برای نصب تمام وابستگی‌ها با نسخه‌های ثبت‌شده:
 
 ```
 pip install -r requirements.txt
@@ -113,8 +115,8 @@ git clone https://github.com/amirali1019/v2ray-scraper
 ```bash
 pip install telethon
 
-# اختیاری (برای پشتیبانی از پروکسی)
-pip install pysocks
+# اختیاری (برای پشتیبانی از پراکسی‌های HTTP، SOCKS4 و SOCKS5؛ برای پراکسی‌های MTProto لازم نیست)
+pip install PySocks
 ```
 
 اما اگر به پشتیبانی از کلیپ‌بورد نیاز دارید، نمی‌توانید از `pyperclip` برای آن استفاده کنید. در عوض، **[Termux:API](https://f-droid.org/packages/com.termux.api/)** را از F-Droid و پکیج `termux-api` را در Termux نصب کنید:

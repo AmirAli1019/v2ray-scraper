@@ -26,19 +26,21 @@ pip install telethon
 # optional (for clipboard support)
 pip install pyperclip
 
-# optional (for proxy support) it is needed for HTTP, SOCKS5 and SOCKS4 proxies. But telethon can connect to MTProto proxies itself and pysocks is not needed for MTProto proxies.
-pip install pysocks
+# optional (for HTTP, SOCKS4, and SOCKS5 proxy support; not needed for MTProto proxies)
+pip install PySocks
 ```
 
-I was using these versions while developing this program:
+The dependency versions pinned in `requirements.txt` are the latest releases currently published on PyPI:
 
 ```
-telethon 1.41.2 & 1.42.0 (These versions of telethon do not work with python3.14)
-pysocks 1.7.1
+Telethon 1.46.0
+PySocks 1.7.1
 pyperclip 1.11.0
 ```
 
-To install all these dependencies with specified versions:
+The PyPI project is still named **PySocks**. Package names are case-insensitive to `pip`, so `pysocks` also installs the same package.
+
+To install all dependencies at the pinned versions:
 
 ```
 pip install -r requirements.txt
@@ -117,8 +119,8 @@ Next, install `telethon`:
 ```bash
 pip install telethon
 
-# optional (for proxy support)
-pip install pysocks
+# optional (for HTTP, SOCKS4, and SOCKS5 proxy support; not needed for MTProto proxies)
+pip install PySocks
 ```
 
 But if you want clipboard support you cannot use `pyperclip` for that. Instead install [Termux:API](https://f-droid.org/packages/com.termux.api/) from F-Droid and the package `termux-api` on termux:
