@@ -48,6 +48,7 @@ import extractors
 import json
 import os
 import random
+import sys
 import mtproto_testing
 
 proxy_argument_parsing = None
@@ -68,6 +69,22 @@ def set_copy_function():
 if cli_args.args.auto_copy:
     copy_function = set_copy_function()
 
+
+def colorize(text, color):
+    colors = {"cyan": "36", "green": "32", "red": "31", "yellow": "33"}
+    if "NO_COLOR" in os.environ or not sys.stdout.isatty():
+        return text
+    return f"\033[{colors[color]}m{text}\033[0m"
+
+
+def mtproto_status_color(status):
+    if status == "working":
+        return "green"
+    if status == "invalid proxy":
+        return "yellow"
+    return "red"
+
+
 session_name = cli_args.args.session
 
 # --- loads channels list and API keys ---
@@ -85,7 +102,12 @@ channels = dict(channels)
 # ----------------------------
 
 
-def handle_proxies_output(result_text, mtproto_links=None, mtproto_proxies=None):
+def handle_proxies_output(
+    result_text,
+    mtproto_links=None,
+    mtproto_proxies=None,
+    clipboard_mtproto_proxies=None,
+):
     if not cli_args.args.no_save_messages:
         with open(cli_args.args.messages_file, "w", encoding="utf-8") as f:
             f.write(result_text)
@@ -93,11 +115,18 @@ def handle_proxies_output(result_text, mtproto_links=None, mtproto_proxies=None)
         print(f"\nAll messages have been saved to {cli_args.args.messages_file!r}.")
 
     proxies = ""
+    clipboard_proxies = ""
     if cli_args.args.v2ray:
-        proxies += extractors.extract_multiple_scheme_proxies(result_text) + "\n\n"
+        v2ray_proxies = extractors.extract_multiple_scheme_proxies(result_text) + "\n\n"
+        proxies += v2ray_proxies
+        clipboard_proxies += v2ray_proxies
 
     if cli_args.args.slipnet:
-        proxies += extractors.extract_multiple_scheme_proxies(result_text, False) + "\n\n"
+        slipnet_proxies = (
+            extractors.extract_multiple_scheme_proxies(result_text, False) + "\n\n"
+        )
+        proxies += slipnet_proxies
+        clipboard_proxies += slipnet_proxies
 
     if cli_args.args.mtproto or cli_args.args.test_mtproto:
         if mtproto_proxies is None:
@@ -105,11 +134,16 @@ def handle_proxies_output(result_text, mtproto_links=None, mtproto_proxies=None)
                 result_text, mtproto_links
             )
         proxies += mtproto_proxies
+        clipboard_proxies += (
+            mtproto_proxies
+            if clipboard_mtproto_proxies is None
+            else clipboard_mtproto_proxies
+        )
 
     if cli_args.args.auto_copy:
-        copy_function(proxies)
+        copy_function(clipboard_proxies)
 
-        print("All extracted proxy configs have been copied to clipboard")
+        print("Selected proxy configs have been copied to clipboard")
 
     if cli_args.args.save_extracted:
         with open(cli_args.args.save_extracted, "w", encoding="utf-8") as f:
@@ -188,37 +222,53 @@ async def main():
             channel_number += 1
 
     mtproto_proxies = extractors.extract_mtproto_proxies(result_text, mtproto_links)
+    clipboard_mtproto_proxies = None
     if cli_args.args.test_mtproto:
         proxy_links = mtproto_proxies.splitlines()
         if not proxy_links:
-            print("No MTProto proxies found to test.")
+            print(colorize("No MTProto proxies found to test.", "yellow"))
 
         if proxy_links:
             concurrency = min(cli_args.args.mtproto_test_workers, len(proxy_links))
             print(
-                f"Testing {len(proxy_links)} MTProto proxies "
-                f"({concurrency} concurrent)..."
+                colorize(
+                    f"Testing {len(proxy_links)} MTProto proxies "
+                    f"({concurrency} concurrent)...",
+                    "cyan",
+                )
             )
+
+            def report_test_progress(completed, total, status, latency_ms):
+                progress = f"[{completed}/{total}] {status}"
+                if latency_ms is not None:
+                    progress += f" ({latency_ms:.0f} ms)"
+                print(f"  {colorize(progress, mtproto_status_color(status))}")
+
             results = await mtproto_testing.test_mtproto_proxies(
                 proxy_links,
                 api["api_id"],
                 api["api_hash"],
                 workers=concurrency,
+                progress_callback=report_test_progress,
+            )
+            clipboard_mtproto_proxies = "\n".join(
+                mtproto_testing.get_working_proxy_links(proxy_links, results)
             )
             counts = {}
-            for index, (status, latency_ms) in enumerate(results, start=1):
+            for status, _ in results:
                 counts[status] = counts.get(status, 0) + 1
-                latency = f"{latency_ms:.0f} ms" if latency_ms is not None else ""
-                print(
-                    f"  {index:>3}/{len(proxy_links)}  "
-                    f"{status:<28} {latency}"
-                )
             summary = ", ".join(
-                f"{count} {status}" for status, count in sorted(counts.items())
+                f"{count} {colorize(status, mtproto_status_color(status))}"
+                for status, count in sorted(counts.items())
             )
             print(f"Test summary: {summary}.")
 
-    handle_proxies_output(result_text, mtproto_links, mtproto_proxies)
+    handle_proxies_output(
+        result_text,
+        mtproto_links,
+        mtproto_proxies,
+        clipboard_mtproto_proxies,
+    )
 
 
 try:

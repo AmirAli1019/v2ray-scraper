@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import time
 from urllib.parse import parse_qs, urlparse
 
@@ -66,25 +67,50 @@ async def test_mtproto_proxy(proxy_link, api_id, api_hash, timeout=10):
         await asyncio.wait_for(client.disconnect(), timeout=2)
 
 
-async def test_mtproto_proxies(proxy_links, api_id, api_hash, workers=10):
+async def test_mtproto_proxies(
+    proxy_links, api_id, api_hash, workers=10, progress_callback=None
+):
     semaphore = asyncio.Semaphore(workers)
+    completed = 0
 
     async def test_one(proxy_link):
+        nonlocal completed
         async with semaphore:
             try:
                 latency_ms = await test_mtproto_proxy(
                     proxy_link, api_id, api_hash
                 )
-                return (
+                result = (
                     ("working", latency_ms)
                     if latency_ms is not None
                     else ("unreachable", None)
                 )
             except asyncio.TimeoutError:
-                return "timeout", None
+                result = "timeout", None
             except InvalidMtprotoProxyError:
-                return "invalid proxy", None
+                result = "invalid proxy", None
+            except (ConnectionError, OSError):
+                result = "connection failed", None
             except Exception as error:
-                return f"failed ({type(error).__name__})", None
+                result = f"failed ({type(error).__name__})", None
 
-    return await asyncio.gather(*(test_one(link) for link in proxy_links))
+            completed += 1
+            if progress_callback is not None:
+                progress_callback(completed, len(proxy_links), *result)
+            return result
+
+    telethon_logger = logging.getLogger("telethon")
+    original_log_level = telethon_logger.level
+    telethon_logger.setLevel(logging.CRITICAL + 1)
+    try:
+        return await asyncio.gather(*(test_one(link) for link in proxy_links))
+    finally:
+        telethon_logger.setLevel(original_log_level)
+
+
+def get_working_proxy_links(proxy_links, results):
+    return [
+        proxy_link
+        for proxy_link, (status, _) in zip(proxy_links, results)
+        if status == "working"
+    ]

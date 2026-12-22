@@ -142,11 +142,14 @@ python src/v2ray-scraper.py -v -c -p
 through each extracted proxy, reporting the round-trip latency of a Telegram
 request. Tests run concurrently (10 at a time by default); use
 `--mtproto-test-workers <count>` to adjust the limit. Each test has a 10-second
-timeout. Results are printed in extraction order without displaying proxy
-links, with successful checks showing request latency and failures labeled as
-timeouts, invalid links, or a sanitized error type. Testing does not filter the
-extracted list: failed proxies remain in output files and clipboard results.
-Use `-p` to print the extracted links or `-e <file_name>` to save them.
+timeout. A colored progress result is printed as each proxy test completes,
+without displaying proxy links; failures are labeled as timeouts, invalid links,
+connection failures, or a sanitized error type. Telethon's internal test logs
+are suppressed so the scraper can report the result clearly. When `-c` is used
+with `--test-mtproto`, only working MTProto proxies are copied to the clipboard.
+Printed and saved extracted lists still include all proxies. Without
+`--test-mtproto`, `-c` copies all extracted proxies. Use `-p` to print the
+extracted links or `-e <file_name>` to save them.
 
 ```bash
 python src/v2ray-scraper.py --test-mtproto -p
