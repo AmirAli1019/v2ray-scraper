@@ -95,7 +95,7 @@ However, you may replace them with your own api_id and api_hash if needed.
 |`--delay`|Specify the random delay interval in seconds in the format \<min\>-\<max\>. (default: 1.0-1.6)|
 |`-h,--help`|Show the help message and exit|
 
-For `--proxy` argument the given MTProto proxy must be like this: `https://t.me/proxy?server=...&port=...&secret=...`
+For `--proxy` argument the given MTProto proxy must be like this: `https://t.me/proxy?server=...&port=...&secret=...` or `tg://proxy?server=...&port=...&secret=...`
 
 **note: Always remember to put the MTProto link in a pair of quotation characters like this:
 `--proxy "https://t.me/proxy?server=...&port=...&secret=..."`

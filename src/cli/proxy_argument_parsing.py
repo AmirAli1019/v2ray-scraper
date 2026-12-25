@@ -9,7 +9,7 @@ def invalid_proxy():
 
 
 def is_mtproto(proxy_string: str):
-    return proxy_string.startswith("https://t.me/proxy?server")
+    return proxy_string.startswith(("https://t.me/proxy?server", "tg://proxy?server"))
 
 
 def parse_mtproto_proxy(proxy_string: str):

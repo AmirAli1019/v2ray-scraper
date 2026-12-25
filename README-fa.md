@@ -93,7 +93,7 @@ python src/v2ray-scraper.py [options]
 |`-h,--help`|نمایش پیام راهنما و خروج|
 
 برای آرگومان `--proxy`، پروکسی MTProto داده شده باید به این شکل باشد:
-`https://t.me/proxy?server=...&port=...&secret=...`
+`https://t.me/proxy?server=...&port=...&secret=...` یا `tg://proxy?server=...&port=...&secret=...`
 
 **توجه: همیشه به یاد داشته باشید که لینک MTProto را در یک جفت علامت نقل قول قرار دهید مانند این:`--proxy "https://t.me/proxy?server=...&port=...&secret=..."`شاید شِل شما برخی از کاراکترها در لینک MTProto را به عنوان کد در نظر بگیرد و باعث ایجاد خروجی‌های غیرمنتظره شود.**
 
