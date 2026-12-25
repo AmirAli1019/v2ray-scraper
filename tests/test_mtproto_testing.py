@@ -134,16 +134,17 @@ class TestMtprotoProxyTest(unittest.IsolatedAsyncioTestCase):
 
 
 class GetWorkingProxyLinksTest(unittest.TestCase):
-    def test_returns_only_working_proxies_in_extraction_order(self):
-        proxy_links = ["working-1", "timeout", "working-2", "invalid"]
+    def test_returns_working_proxies_sorted_by_ping(self):
+        proxy_links = ["slow", "timeout", "fast", "tie", "invalid"]
         results = [
-            ("working", 10),
+            ("working", 50),
             ("timeout", None),
-            ("working", 20),
+            ("working", 10),
+            ("working", 10),
             ("invalid proxy", None),
         ]
 
         self.assertEqual(
             mtproto_testing.get_working_proxy_links(proxy_links, results),
-            ["working-1", "working-2"],
+            ["fast", "tie", "slow"],
         )

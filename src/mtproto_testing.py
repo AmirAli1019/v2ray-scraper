@@ -109,8 +109,10 @@ async def test_mtproto_proxies(
 
 
 def get_working_proxy_links(proxy_links, results):
-    return [
-        proxy_link
-        for proxy_link, (status, _) in zip(proxy_links, results)
+    working_proxies = [
+        (proxy_link, latency_ms)
+        for proxy_link, (status, latency_ms) in zip(proxy_links, results)
         if status == "working"
     ]
+    working_proxies.sort(key=lambda proxy: proxy[1])
+    return [proxy_link for proxy_link, _ in working_proxies]

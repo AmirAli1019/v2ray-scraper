@@ -146,7 +146,9 @@ timeout. A colored progress result is printed as each proxy test completes,
 without displaying proxy links; failures are labeled as timeouts, invalid links,
 connection failures, or a sanitized error type. Telethon's internal test logs
 are suppressed so the scraper can report the result clearly. When `-c` is used
-with `--test-mtproto`, only working MTProto proxies are copied to the clipboard.
+with `--test-mtproto`, only working MTProto proxies are copied to the clipboard,
+automatically sorted by ascending ping. Printed and saved lists keep their
+original extraction order.
 Printed and saved extracted lists still include all proxies. Without
 `--test-mtproto`, `-c` copies all extracted proxies. Use `-p` to print the
 extracted links or `-e <file_name>` to save them.
